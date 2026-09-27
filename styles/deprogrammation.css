@@ -1,112 +1,93 @@
 /* Deprogrammation */
 
-
-.tableauDeprog{
-    width: 560px;
+.test2 {
+    width: min(560px, calc(100vw - 50px));
 }
 
-.ligneDeprog {
-    display: flex;
-    align-items: center;
+.tableauDeprog {
+    width: 100%;
+    background-color: #3B3A3A;
+    font-size: 1.25rem;
+    border-top-left-radius: 5px;
+    border-top-right-radius: 5px;
+    border-collapse: separate;
+    border-spacing: 0;
+    overflow: hidden;
+}
+
+/* En-têtes de colonnes */
+.ligneDeprogInf th {
+    padding: 10px 10px;
+    color: white;
+    font-size: .75rem;
+    font-weight: normal;
+    text-align: left;
+}
+
+/* Lignes de données */
+.ligneDeprog td {
+    padding: 5px 10px;
+    vertical-align: middle;
 }
 
 .logoDeprog img {
     width: 30px;
+    display: block;
 }
 
-.logoDeprog, .anneeDeprog, .pourcentageDeprog, .trainsDeprog{
-    margin: 5px;
-    text-align: center;
-}
-
-.logoDeprog img{
-    width: 30px;
-}
-
-.anneeDeprog{
+.anneeDeprog {
     width: 100px;
     color: white;
 }
-.pourcentageDeprog{
+
+.pourcentageDeprog {
     width: 70px;
     color: #FCFF43;
     font-weight: normal;
 }
-.trainsDeprog{
-    margin-left: 30px;
+
+.trainsDeprog {
     color: white;
 }
 
 .deprog2020, .deprog2022, .deprogMoyenne {
     background-color: #6198EA;
-    padding: 3px;
 }
 
-.deprog2021, .deprog2023{
+.deprog2021, .deprog2023 {
     background-color: #464FA2;
-    padding: 3px;
 }
 
-.tableauDeprog{
-    background-color: #3B3A3A;
-    padding: 30px;
-    padding-bottom: 0px;
-    font-size: 1.25rem;
-    border-top-left-radius: 5px;
-    border-top-right-radius: 5px;
-}
-
-.ligneDeprogInf{
-    padding-top: 5px;
+/* Barre de navigation sous le tableau */
+.trainsDeprogInf {
     display: flex;
-    align-items: center;
-    font-size: .75rem;
-    color: white;
+    justify-content: flex-end;
+    gap: 8px;
+    padding: 10px 15px;
     background-color: #3B3A3A;
-    padding-left: 30px;
-    padding-top: 10px;
-    padding-bottom: 15px;
     border-bottom-left-radius: 5px;
     border-bottom-right-radius: 5px;
+    width: 100%;
+    box-sizing: border-box;
 }
 
-.logoDeprogInf{
-    margin-left: 10px;
-}
-.anneeDeprogInf{
-    margin-left: 50px;
-}
-.pourcentageDeprogInf{
-    margin-left: 45px;
-}
-.trainsDeprogInf{
-    margin-left: 200px;
-    
-}
-
-#deprogLignePrecedente{
+#deprogLignePrecedente {
     background-image: url('images/svg/fleche-gauche-light.svg');
 }
 
-#deprogLigneSuivante{
-    margin-left: 20px;
+#deprogLigneSuivante {
     background-image: url('images/svg/fleche-droite-light.svg');
 }
 
 .trainsDeprogInf button {
-    color: white;
-    font-size: .75rem;
     background-color: transparent;
-    border: none; 
+    border: none;
     border-radius: 3px;
     background-repeat: no-repeat;
     background-position: center;
-    background-size: 20px;
+    background-size: 10px;
     height: 20px;
     width: 20px;
-    background-repeat: no-repeat;
-    background-position: center;
-    background-size: 10px;
 }
 
 .trainsDeprogInf button:hover {
@@ -114,7 +95,35 @@
     cursor: pointer;
 }
 
-.deprogFiller img{
+.deprogFiller img {
     border-bottom-left-radius: 10px;
     border-bottom-right-radius: 10px;
+}
+
+/* Responsive */
+
+@media (max-width: 900px) {
+    /* Masque la colonne répétitive "de trains déprogrammés" */
+    .ligneDeprogInf th:last-child,
+    .ligneDeprog td.trainsDeprog {
+        display: none;
+    }
+}
+
+@media (max-width: 600px) {
+    .tableauDeprog {
+        font-size: 1rem;
+    }
+
+    .trainsDeprogInf {
+        font-size: 1rem;
+    }
+
+    .anneeDeprog {
+        width: 70px;
+    }
+
+    .pourcentageDeprog {
+        width: 55px;
+    }
 }

@@ -46,6 +46,7 @@ a.evitement:focus {
 
 html {
     scroll-behavior: smooth;
+    overflow-x: hidden;
 }
 
 body {
@@ -55,7 +56,6 @@ body {
     margin: 0;
     font-family: "Teachers", sans-serif;
     position: relative;
-    min-width: 1200px;
     display: flex;
     flex-direction: column; 
     align-items: center; 
@@ -69,7 +69,7 @@ section {
 }
 
 .title{
-    margin-left: 40px;
+    padding: 0 40px;
     font-size: 1.5rem;
     max-width: 1280px;
 }
@@ -103,8 +103,7 @@ section {
     justify-content: space-between;
     align-items: end;
     box-shadow: 0 0 10px 0 rgba(0, 56, 101, 0.2);
-    max-width: 1280px;
-    min-width: 700px;
+    max-width: min(1280px, calc(100vw - 40px));
 }
 
 .topbar img {
@@ -159,11 +158,26 @@ section.ponctualite, section.deprogrammation, section.occupation {
     padding-right: 40px;
     display: flex;
     align-items: center;
+    position: relative;
+}
+
+#infos::after {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    height: 60px;
+    background: linear-gradient(to bottom, transparent, #FDFDFD);
+    pointer-events: none;
 }
 
 .infosImg{
     height: 90%;
+    max-height: 70vh;
+    object-fit: contain;
     margin-right: 80px;
+    border-radius: 16px;
 }
 
 h1{
@@ -215,7 +229,8 @@ footer a:hover{
 
 #mentionslegales{
     padding: 40px;
-    height: 100vh;
+    height: auto;
+    min-height: 100vh;
 }
 
 #mentionslegales h1{
@@ -248,4 +263,148 @@ footer a:hover{
 
 small a{
     color: #000;
+}
+
+/* === Responsive === */
+
+@media (max-width: 900px) {
+    body {
+        scroll-snap-type: none;
+        height: auto;
+        min-height: 100vh;
+        overflow-y: auto;
+    }
+
+    section {
+        scroll-snap-align: none;
+        height: auto;
+        min-height: 100vh;
+        padding-top: 140px;
+        padding-bottom: 40px;
+    }
+
+    #footer {
+        height: auto;
+        min-height: 0;
+        padding: 0;
+    }
+
+    .topbar {
+        flex-direction: column;
+        height: auto;
+        padding: 8px 16px;
+        align-items: center;
+        gap: 4px;
+    }
+
+    .topbar img {
+        height: 48px;
+        margin-left: 0;
+    }
+
+    .topbar-liens {
+        font-size: 0.9rem;
+        margin-right: 0;
+        padding-bottom: 6px;
+    }
+
+    .topbar-liens a {
+        padding-right: 10px;
+        padding-left: 10px;
+        padding-bottom: 8px;
+    }
+
+    .title {
+        margin-left: 15px;
+        font-size: 1.15rem;
+    }
+
+    .chartAndControls {
+        flex-direction: column;
+        height: auto;
+        align-items: center;
+        gap: 20px;
+        padding: 0 15px 20px;
+    }
+
+    #infos {
+        flex-direction: column;
+        padding-top: 130px;
+        padding-bottom: 70px;
+        padding-left: 20px;
+        padding-right: 20px;
+        text-align: center;
+        justify-content: center;
+        align-items: center;
+        gap: 24px;
+        height: auto;
+        min-height: 100svh;
+    }
+
+    .infosImg {
+        width: min(280px, 70vw);
+        height: auto;
+        max-height: none;
+        margin-right: 0;
+        border-radius: 12px;
+    }
+
+    h1 {
+        font-size: 2rem;
+        padding-right: 0;
+    }
+
+    #infos p {
+        font-size: 1rem;
+        padding-right: 0;
+    }
+
+    .filler {
+        width: 100%;
+        max-width: 520px;
+    }
+
+    #footer {
+        height: auto;
+    }
+
+    footer {
+        flex-direction: column;
+        gap: 15px;
+        text-align: center;
+        padding: 20px;
+    }
+
+    footer img {
+        height: 60px;
+        margin-right: 0;
+    }
+
+    #mentionslegales {
+        padding: 30px 20px 40px;
+    }
+}
+
+@media (max-width: 600px) {
+    .infosImg {
+        width: min(220px, 65vw);
+    }
+
+    h1 {
+        font-size: 1.5rem;
+    }
+
+    .title {
+        font-size: 0.95rem;
+        padding: 0 15px;
+    }
+
+    .topbar-liens {
+        font-size: 0.78rem;
+    }
+
+    .topbar-liens a {
+        padding-right: 6px;
+        padding-left: 6px;
+    }
 }

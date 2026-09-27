@@ -1,7 +1,10 @@
 document.addEventListener('DOMContentLoaded', function() {
     // récupère les données du fichier JSON
     fetch('data/ponctualite.json')
-        .then(response => response.json())
+        .then(response => {
+            if (!response.ok) throw new Error(`HTTP ${response.status}`);
+            return response.json();
+        })
         .then(data => {
             // extrait les années pour les utiliser comme labels 
             const labels = data.data.lignea.map(item => item.year);
@@ -42,6 +45,8 @@ document.addEventListener('DOMContentLoaded', function() {
                     datasets: datasets
                 },
                 options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
                     scales: {
                         y: {
                             beginAtZero: false,

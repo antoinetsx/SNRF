@@ -1,48 +1,65 @@
 /* Occupation */
 
-.tableauOccupation{
+.tableauOccupation {
     font-size: 1.25rem;
-    background-color:white;
-    padding: 20px;
+    background-color: white;
     border-radius: 10px;
     box-shadow: 0 0 100px 0 rgba(0, 56, 101, 0.05);
+    border-collapse: separate;
+    border-spacing: 0;
+    overflow: hidden;
 }
 
-.ligneOccupation{
-    display: flex;
-    align-items: center;
+/* En-têtes de colonnes */
+.tableauOccupation thead th {
+    padding: 8px 10px;
+    font-size: .85rem;
+    font-weight: bold;
+    color: #003865;
+    text-align: left;
+    border-bottom: 2px solid #e0e0e0;
+    background-color: white;
 }
 
-.logoOccupation{
-    margin-right: 20px;
+/* Lignes de données */
+.ligneOccupation td {
+    padding: 6px 10px;
+    vertical-align: middle;
 }
 
-.anneeOccupation{
+.logoOccupation {
+    padding-right: 10px;
+}
+
+.anneeOccupation {
     width: 60px;
 }
-.separationOccupation{
-    margin-right: 10px;
+
+.separationOccupation {
+    margin-right: 5px;
+    color: #999;
 }
 
-.categorieOccupation{
+.categorieOccupation {
     width: 120px;
 }
 
-.pourcentageOccupation{
-    margin-left: 5px;
+.pourcentageOccupation {
     width: 50px;
+    font-weight: bold;
 }
 
-.tableauOccupation img{
+.tableauOccupation img {
     height: 30px;
+    display: block;
 }
 
-.controlesOccupation{
+.controlesOccupation {
     display: flex;
     justify-content: center;
 }
 
-.controlesOccupation button{
+.controlesOccupation button {
     background-color: white;
     border: none;
     margin: 10px;
@@ -53,14 +70,14 @@
     background-repeat: no-repeat;
     background-position: center;
     background-size: 20px;
+    cursor: pointer;
 }
 
-.controlesOccupation button:hover{
-    cursor: pointer;
+.controlesOccupation button:hover {
     border: #003865 solid 3px;
 }
 
-.occupationFiller img{
+.occupationFiller img {
     border-top-left-radius: 10px;
     border-top-right-radius: 10px;
 }
@@ -71,4 +88,32 @@
 
 #occupationLigneSuivante {
     background-image: url('images/svg/fleche-droite-dark.svg');
+}
+
+/* Responsive */
+
+@media (max-width: 900px) {
+    .tableau {
+        width: 100%;
+        max-width: calc(100vw - 50px);
+        overflow-x: auto;
+    }
+}
+
+@media (max-width: 600px) {
+    .tableauOccupation {
+        font-size: 1rem;
+    }
+
+    .categorieOccupation {
+        width: 90px;
+    }
+
+    .anneeOccupation {
+        width: 45px;
+    }
+
+    .pourcentageOccupation {
+        width: 40px;
+    }
 }

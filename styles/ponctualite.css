@@ -88,3 +88,32 @@
 #toggleGeneral{
     background-image: url('images/logosLignes/generalLogo.png');
 }
+
+/* Responsive */
+
+@media (max-width: 900px) {
+    .chart-container-ponctualite {
+        width: min(800px, calc(100vw - 50px));
+        height: 300px;
+    }
+
+    .button-container-ponctualite {
+        width: auto;
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: center;
+        max-width: min(800px, calc(100vw - 50px));
+    }
+}
+
+@media (max-width: 600px) {
+    .chart-container-ponctualite {
+        height: 220px;
+    }
+
+    .button-container-ponctualite button {
+        width: 40px;
+        height: 40px;
+        margin: 2px;
+    }
+}

@@ -36,7 +36,7 @@
         <a href="#contenu" class="evitement">Aller au contenu</a>
         <div class="topbar">
             <div>
-                <a href="index.html#infos"><img src="styles/images/SNRF.png" alt="Retour au haut de page"
+                <a href="#infos"><img src="styles/images/SNRF.png" alt="Retour au haut de page"
                         class="logo"></a>
             </div>
             <div class="topbar-liens">
@@ -48,7 +48,7 @@
         <section id="infos">
             <img src="styles/images/illustrations/header.png" class="infosImg">
             <div class="infos-blabla">
-                <h1>Et si en fait la qualité des transports était pas si nulle ?</h1>
+                <h1>La qualité des transports est-elle si mauvaise que ce que l'on dit ?</h1>
                 <p>
                     La SNRF est un projet étudiant visant à mettre en lumière l'évolution de la qualité des transports
                     dans les transports en commun franciliens. <br>
@@ -56,7 +56,7 @@
                     trains bondés, les transports en commun franciliens ont connu une nette amélioration de leur qualité
                     de service ces dernières années.
                 </p>
-                <a href="index.html#contenu"><img src="styles/images/svg/fleche-bas-vert.svg" class="bopUpDown"></a>
+                <a href="#contenu"><img src="styles/images/svg/fleche-bas-vert.svg" class="bopUpDown"></a>
             </div>
         </section>
         <div id="contenu">
@@ -66,24 +66,24 @@
                 </div>
                 <div class="chartAndControls right1 hiddenRight">
                     <div class="button-container-ponctualite">
-                        <button id="toggleLigneA" alt="Activer/désactiver la ligne A"></button>
-                        <button id="toggleLigneB" alt="Activer/désactiver la ligne B"></button>
-                        <button id="toggleLigneC" alt="Activer/désactiver la ligne C"></button>
-                        <button id="toggleLigneD" alt="Activer/désactiver la ligne D"></button>
-                        <button id="toggleLigneE" alt="Activer/désactiver la ligne E"></button>
-                        <button id="toggleLigneH" alt="Activer/désactiver la ligne H"></button>
-                        <button id="toggleLigneJ" alt="Activer/désactiver la ligne J"></button>
-                        <button id="toggleLigneK" alt="Activer/désactiver la ligne K"></button>
-                        <button id="toggleLigneL" alt="Activer/désactiver la ligne L"></button>
-                        <button id="toggleLigneN" alt="Activer/désactiver la ligne N"></button>
-                        <button id="toggleLigneP" alt="Activer/désactiver la ligne P"></button>
-                        <button id="toggleLigneR" alt="Activer/désactiver la ligne R"></button>
-                        <button id="toggleLigneU" alt="Activer/désactiver la ligne U"></button>
-                        <button id="toggleGeneral" alt="Activer/désactiver toutes les lignes" class="hidden"></button>
+                        <button id="toggleLigneA" aria-label="Activer/désactiver la ligne A"></button>
+                        <button id="toggleLigneB" aria-label="Activer/désactiver la ligne B"></button>
+                        <button id="toggleLigneC" aria-label="Activer/désactiver la ligne C"></button>
+                        <button id="toggleLigneD" aria-label="Activer/désactiver la ligne D"></button>
+                        <button id="toggleLigneE" aria-label="Activer/désactiver la ligne E"></button>
+                        <button id="toggleLigneH" aria-label="Activer/désactiver la ligne H"></button>
+                        <button id="toggleLigneJ" aria-label="Activer/désactiver la ligne J"></button>
+                        <button id="toggleLigneK" aria-label="Activer/désactiver la ligne K"></button>
+                        <button id="toggleLigneL" aria-label="Activer/désactiver la ligne L"></button>
+                        <button id="toggleLigneN" aria-label="Activer/désactiver la ligne N"></button>
+                        <button id="toggleLigneP" aria-label="Activer/désactiver la ligne P"></button>
+                        <button id="toggleLigneR" aria-label="Activer/désactiver la ligne R"></button>
+                        <button id="toggleLigneU" aria-label="Activer/désactiver la ligne U"></button>
+                        <button id="toggleGeneral" aria-label="Activer/désactiver toutes les lignes" class="hidden"></button>
                     </div>
                     <div>
                         <div class="chart-container-ponctualite">
-                            <canvas id="ponctualiteChart"></canvas>
+                            <canvas id="ponctualiteChart" role="img" aria-label="Graphique de ponctualité des lignes RER et Transilien de 2014 à 2022"><p>Graphique en courbes représentant le pourcentage de ponctualité des lignes RER et Transilien entre 2014 et 2022.</p></canvas>
                         </div>
                         <small>
                             On considère un train en retard s'il a plus de 5 minutes de retard sur l'horaire prévu. <br>
@@ -109,17 +109,22 @@
                     </div>
                     <div>
                         <div class="test2">
-                            <div class="tableauDeprog">
-                            </div>
-                            <div class="ligneDeprogInf">
-                                <div class="logoDeprogInf">ligne</div>
-                                <div class="anneeDeprogInf">année</div>
-                                <div class="pourcentageDeprogInf">pourcentage</div>
-                                <div class="trainsDeprogInf">
-                                    <button id="deprogLignePrecedente"
-                                        alt="Aller à la ligne précédente"></button><button id="deprogLigneSuivante"
-                                        alt="Aller à la ligne suivante"></button>
-                                </div>
+                            <table class="tableauDeprog" aria-label="Déprogrammation des trains par ligne et par année">
+                                <caption class="sr-only">Taux de déprogrammation par ligne et par année</caption>
+                                <thead>
+                                    <tr class="ligneDeprogInf">
+                                        <th scope="col" class="logoDeprogInf">Ligne</th>
+                                        <th scope="col" class="anneeDeprogInf">Année</th>
+                                        <th scope="col" class="pourcentageDeprogInf">Pourcentage</th>
+                                        <th scope="col">Trains déprogrammés</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                </tbody>
+                            </table>
+                            <div class="trainsDeprogInf">
+                                <button id="deprogLignePrecedente" aria-label="Aller à la ligne précédente"></button>
+                                <button id="deprogLigneSuivante" aria-label="Aller à la ligne suivante"></button>
                             </div>
                             <small>
                                 Source : <a
@@ -137,15 +142,28 @@
                 <div class="chartAndControls right2 hiddenRight">
 
                     <div class="tableau">
-                        <div class="tableauOccupation">
-                        </div>
+                        <table class="tableauOccupation" aria-label="Taux d'occupation des trains par ligne et par année">
+                            <caption class="sr-only">Taux d'occupation par ligne et par année</caption>
+                            <thead>
+                                <tr>
+                                    <th scope="col">Ligne</th>
+                                    <th scope="col">Année</th>
+                                    <th scope="col">Catégorie</th>
+                                    <th scope="col">Niveau</th>
+                                    <th scope="col">Taux</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                            </tbody>
+                        </table>
                         <small>
                             Source : <a
                                 href="https://www.autorite-transports.fr/observatoire-des-transports/jeux-de-donnees-en-open-data/">autorite-transports.fr</a>
                         </small>
-                        <div class="controlesOccupation"><button id="occupationLignePrecedente"
-                                alt="Aller à la ligne précédente"></button><button id="occupationLigneSuivante"
-                                alt="Aller à la ligne suivante"></button></div>
+                        <div class="controlesOccupation">
+                            <button id="occupationLignePrecedente" aria-label="Aller à la ligne précédente"></button>
+                            <button id="occupationLigneSuivante" aria-label="Aller à la ligne suivante"></button>
+                        </div>
                     </div>
 
                     <div class="occupationFiller filler">
